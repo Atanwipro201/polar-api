@@ -1,0 +1,29 @@
+-- users table
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(12),
+    username TEXT,
+    pswd TEXT,
+    mail TEXT
+);
+-- Orders table
+CREATE TABLE orders01 (
+    id SERIAL PRIMARY KEY,
+    personId INT REFERENCES users(id)
+);
+
+-- Products table
+CREATE TABLE products01 (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(20),
+    price MONEY,
+    ingredients TEXT[]
+);
+
+-- Join table: which products are in which orders
+CREATE TABLE order_products01 (
+    order_id INT REFERENCES orders01(id),
+    product_id INT REFERENCES products01(id),
+    quantity INT DEFAULT 1,
+    PRIMARY KEY (order_id, product_id)
+);
